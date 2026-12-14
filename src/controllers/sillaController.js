@@ -28,7 +28,7 @@ const create = async (req, res) => {
     res.status(201).json(silla);
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -50,7 +50,7 @@ const updatePosicion = async (req, res) => {
     res.json({ ...silla, pos_x, pos_y });
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -68,7 +68,7 @@ const remove = async (req, res) => {
     res.json({ message: 'Silla eliminada correctamente.' });
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 

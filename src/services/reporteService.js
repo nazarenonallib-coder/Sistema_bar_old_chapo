@@ -51,7 +51,9 @@ const formatFecha = (fecha) => (fecha ? new Date(fecha).toLocaleString('es-AR', 
 // Escapa un valor para CSV: si contiene coma, comilla o salto de línea hay que encomillarlo y
 // duplicar las comillas internas (RFC 4180).
 const csvCell = (valor) => {
-  const texto = valor === null || valor === undefined ? '' : String(valor);
+  let texto = valor === null || valor === undefined ? '' : String(valor);
+  // Excel ejecuta como fórmula un texto que empiece así (inyección CSV); un número negativo no.
+  if (/^[=+\-@\t\r]/.test(texto) && Number.isNaN(Number(texto))) texto = `'${texto}`;
   return /[",\n\r]/.test(texto) ? `"${texto.replace(/"/g, '""')}"` : texto;
 };
 
