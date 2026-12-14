@@ -9,7 +9,7 @@ const getAll = async (req, res) => {
     res.json(await Salon.getAll());
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -24,7 +24,7 @@ const create = async (req, res) => {
     res.status(201).json(salon);
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -46,7 +46,7 @@ const update = async (req, res) => {
     res.json(await Salon.getById(id));
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -69,7 +69,7 @@ const remove = async (req, res) => {
     res.json({ message: `Salón "${salon.nombre}" eliminado correctamente.` });
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 

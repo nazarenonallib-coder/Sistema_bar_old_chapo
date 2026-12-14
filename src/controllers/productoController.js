@@ -26,7 +26,7 @@ const getAll = async (req, res) => {
     res.json(productos);
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -51,7 +51,7 @@ const getOne = async (req, res) => {
     return res.json(productos);
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -75,7 +75,7 @@ const create = async (req, res) => {
     res.status(201).json(nuevo);
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -103,7 +103,7 @@ const update = async (req, res) => {
     res.json(actualizado);
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -123,7 +123,7 @@ const remove = async (req, res) => {
       });
     }
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -141,7 +141,7 @@ const getInsumosDeProducto = async (req, res) => {
     res.json(insumos);
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -168,7 +168,7 @@ const addInsumoAProducto = async (req, res) => {
     if (err.code === 'ER_DUP_ENTRY')
       return res.status(409).json({ error: 'Ese insumo ya está en la receta de este producto. Editá la cantidad en su lugar.' });
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -191,7 +191,7 @@ const updateInsumoDeProducto = async (req, res) => {
     res.json({ ...linea, cantidad_consumida });
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -210,7 +210,7 @@ const removeInsumoDeProducto = async (req, res) => {
     res.json({ message: 'Insumo quitado de la receta.', producto_id, id: linea_id });
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 

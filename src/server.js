@@ -28,8 +28,30 @@ process.on('uncaughtException', async (err) => {
   process.exit(1);
 });
 
+// El repositorio trae un valor de ejemplo: con ese (o sin ninguno) cualquiera podría firmar tokens.
+const { JWT_SECRET } = process.env;
+if (!JWT_SECRET || JWT_SECRET === 'reemplazar_con_un_secreto_aleatorio')
+  throw new Error('JWT_SECRET sin configurar: definí un secreto aleatorio (ver .env.example).');
+if (JWT_SECRET.length < 32)
+  logger.warn('JWT_SECRET tiene menos de 32 caracteres: conviene reemplazarlo por uno más largo.');
+
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+app.disable('x-powered-by');
+// En Hostinger hay un proxy adelante: sin esto req.ip es la del proxy y el límite de intentos de
+// login sería compartido por todo el mundo.
+app.set('trust proxy', 1);
+app.use((req, res, next) => {
+  res.set({
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'SAMEORIGIN',
+    'Content-Security-Policy': "frame-ancestors 'self'",
+    'Referrer-Policy': 'same-origin',
+    'Strict-Transport-Security': 'max-age=2592000',
+  });
+  next();
+});
 
 app.use(express.json());
 app.use(requestLogger);

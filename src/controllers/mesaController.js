@@ -19,7 +19,7 @@ const getAll = async (req, res) => {
     res.json(await Mesa.getAll(salon_id));
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -40,7 +40,7 @@ const create = async (req, res) => {
     if (err.code === 'ER_DUP_ENTRY')
       return res.status(400).json({ error: `Ya existe la mesa número ${numero_mesa}.` });
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -142,7 +142,7 @@ const cerrarCuenta = async (req, res) => {
   } catch (err) {
     await conn.rollback();
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    return res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    return res.status(500).json({ error: 'Error interno del servidor' });
   } finally {
     conn.release();
   }
@@ -205,7 +205,7 @@ const confirmarTicket = async (req, res) => {
     res.json({ message: `Mesa ${mesa.numero_mesa} liberada.`, mesa_id: id });
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -229,7 +229,7 @@ const remove = async (req, res) => {
     res.json({ message: `Mesa ${mesa.numero_mesa} eliminada correctamente.` });
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -269,7 +269,7 @@ const getPedidosActivos = async (req, res) => {
     });
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -291,7 +291,7 @@ const updatePosicion = async (req, res) => {
     res.json({ ...mesa, pos_x, pos_y });
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -311,7 +311,7 @@ const updateColor = async (req, res) => {
     res.json({ ...mesa, color_libre: color_libre ?? null, color_ocupado: color_ocupado ?? null });
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -335,7 +335,7 @@ const updateTamano = async (req, res) => {
     res.json({ ...mesa, tamano });
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -365,7 +365,7 @@ const combinar = async (req, res) => {
     const status = CODIGOS_COMBINAR[err.code];
     if (status) return res.status(status).json({ error: err.message });
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -381,7 +381,7 @@ const separar = async (req, res) => {
     const status = CODIGOS_COMBINAR[err.code];
     if (status) return res.status(status).json({ error: err.message });
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
