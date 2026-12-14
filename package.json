@@ -20,7 +20,7 @@
     "express": "^4.19.2",
     "jsonwebtoken": "^9.0.3",
     "mysql2": "^3.26.6",
-    "node-forge": "^1.4.0",
+    "node-forge": "^1.4.5",
     "pdfkit": "^0.19.1",
     "qrcode": "^1.5.4",
     "soap": "^1.10.0",
