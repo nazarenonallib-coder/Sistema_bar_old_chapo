@@ -41,7 +41,7 @@ const getHistorial = async (req, res) => {
     });
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -55,7 +55,7 @@ const getOne = async (req, res) => {
     res.json(factura);
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -76,7 +76,7 @@ const getPdf = async (req, res) => {
     await generarFacturaPDF(res, factura, { items, copia: 'DUPLICADO' });
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -115,11 +115,11 @@ const reintentar = async (req, res) => {
         importeTotal: factura.importe_total,
         observaciones: err.message,
       });
-      return res.status(502).json({ error: 'No se pudo emitir la factura ante ARCA.', detail: err.message });
+      return res.status(502).json({ error: 'No se pudo emitir la factura ante ARCA.' });
     }
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -197,7 +197,7 @@ const getReporte = async (req, res) => {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
     // pdf y xlsx van en streaming: si ya salieron cabeceras, no se puede cambiar el status.
     if (res.headersSent) return res.end();
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -206,7 +206,7 @@ const getEstadoAfip = async (req, res) => {
     res.json(await afipService.estadoServicio());
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(502).json({ error: 'No se pudo consultar el estado de ARCA.', detail: err.message });
+    res.status(502).json({ error: 'No se pudo consultar el estado de ARCA.' });
   }
 };
 

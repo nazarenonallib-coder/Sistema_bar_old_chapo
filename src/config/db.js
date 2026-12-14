@@ -8,6 +8,8 @@ const connectionConfig = {
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   port: Number(process.env.DB_PORT) || 3306,
+  // Sin esto, un objeto JSON enviado donde se espera un texto se expande a SQL (`columna` = valor).
+  stringifyObjects: true,
 };
 
 // Crea la base de datos (DB_NAME) si no existe y, si es la primera vez (todavía no tiene la

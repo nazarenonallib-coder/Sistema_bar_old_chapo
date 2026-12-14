@@ -29,7 +29,7 @@ const ticketPedido = async (req, res) => {
     });
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -65,7 +65,7 @@ const ticketCuentaMesa = async (req, res) => {
     generarTicketCuenta(res, { mesa, pedidos, items });
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -92,7 +92,7 @@ const comandaMesa = async (req, res) => {
     generarComandaMesa(res, { mesa, pedidos, items });
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 

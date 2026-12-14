@@ -33,7 +33,7 @@ const create = async (req, res) => {
     res.status(201).json(pedido);
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -68,7 +68,7 @@ const _resolverYAgregarProductos = async (pedido_id, productosConDatos, res) => 
   } catch (err) {
     await conn.rollback();
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   } finally {
     conn.release();
   }
@@ -85,7 +85,7 @@ const addProductos = async (req, res) => {
     return res.status(400).json({ error: 'El campo "productos" debe ser un array no vacío.' });
 
   for (let i = 0; i < productos.length; i++) {
-    const { producto_id, cantidad } = productos[i];
+    const { producto_id, cantidad } = productos[i] ?? {};
     if (!producto_id || !Number.isInteger(producto_id) || producto_id <= 0)
       return res.status(400).json({ error: `productos[${i}]: "producto_id" debe ser un entero positivo.` });
     if (!cantidad || !Number.isInteger(cantidad) || cantidad <= 0)
@@ -117,7 +117,7 @@ const addProductos = async (req, res) => {
   } catch (err) {
     conn.release();
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    return res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    return res.status(500).json({ error: 'Error interno del servidor' });
   }
   conn.release();
 
@@ -135,7 +135,7 @@ const addProductosPorNombre = async (req, res) => {
     return res.status(400).json({ error: 'El campo "productos" debe ser un array no vacío.' });
 
   for (let i = 0; i < productos.length; i++) {
-    const { nombre, cantidad } = productos[i];
+    const { nombre, cantidad } = productos[i] ?? {};
     if (!nombre || typeof nombre !== 'string' || nombre.trim() === '')
       return res.status(400).json({ error: `productos[${i}]: "nombre" debe ser un texto no vacío.` });
     if (!cantidad || !Number.isInteger(cantidad) || cantidad <= 0)
@@ -167,7 +167,7 @@ const addProductosPorNombre = async (req, res) => {
   } catch (err) {
     conn.release();
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    return res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    return res.status(500).json({ error: 'Error interno del servidor' });
   }
   conn.release();
 
@@ -225,7 +225,7 @@ const cerrarPedido = async (req, res) => {
   } catch (err) {
     await conn.rollback();
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   } finally {
     conn.release();
   }
@@ -266,7 +266,7 @@ const removePedido = async (req, res) => {
   } catch (err) {
     await conn.rollback();
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   } finally {
     conn.release();
   }
@@ -306,7 +306,7 @@ const removeItem = async (req, res) => {
   } catch (err) {
     await conn.rollback();
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   } finally {
     conn.release();
   }
@@ -333,7 +333,7 @@ const marcarItemEntregado = async (req, res) => {
     res.json({ message: 'Producto actualizado.', pedido_id, item_id, entregado });
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -356,7 +356,7 @@ const marcarPedidoEntregado = async (req, res) => {
     res.json({ message: 'Pedido actualizado.', pedido_id: id, entregado });
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -410,7 +410,7 @@ const getHistorial = async (req, res) => {
     });
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -565,7 +565,7 @@ const getReporte = async (req, res) => {
     // Si el generador ya empezó a escribir el archivo (pdf/xlsx hacen streaming) no se puede
     // cambiar el status: se corta la respuesta y el navegador descarta la descarga.
     if (res.headersSent) return res.end();
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -615,7 +615,7 @@ const getEstadisticas = async (req, res) => {
     res.json({ tipo, desde, hasta, total_periodo: Math.round(totalPeriodo * 100) / 100, datos });
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
@@ -633,7 +633,7 @@ const getOne = async (req, res) => {
     res.json({ pedido, items });
   } catch (err) {
     logger.error(`${req.method} ${req.originalUrl} - ${err.message}`, { stack: err.stack });
-    res.status(500).json({ error: 'Error interno del servidor', detail: err.message });
+    res.status(500).json({ error: 'Error interno del servidor' });
   }
 };
 
